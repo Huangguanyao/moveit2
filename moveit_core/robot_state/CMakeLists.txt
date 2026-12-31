@@ -47,6 +47,11 @@ if(BUILD_TESTING)
   target_link_libraries(test_robot_state_complex moveit_test_utils moveit_utils
                         moveit_exceptions moveit_robot_state)
 
+  ament_add_gtest(test_ik_subgroup_failure_state
+                  test/test_ik_subgroup_failure_state.cpp)
+  target_link_libraries(test_ik_subgroup_failure_state
+                        moveit_robot_state moveit_kinematics_base)
+
   ament_add_gtest(test_aabb test/test_aabb.cpp)
   target_link_libraries(test_aabb moveit_test_utils moveit_utils
                         moveit_exceptions moveit_robot_state)

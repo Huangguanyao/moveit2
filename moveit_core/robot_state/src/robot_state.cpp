@@ -2062,6 +2062,8 @@ bool RobotState::setFromIKSubgroups(const JointModelGroup* jmg, const EigenSTL::
 {
   // Assume we have already ran setFromIK() and those checks
 
+  const RobotState initial_state(*this);
+
   // Get containing subgroups
   std::vector<const JointModelGroup*> sub_groups;
   jmg->getSubgroups(sub_groups);
@@ -2259,6 +2261,8 @@ bool RobotState::setFromIKSubgroups(const JointModelGroup* jmg, const EigenSTL::
     elapsed = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now() - start).count();
     first_seed = false;
   } while (elapsed < timeout);
+
+  *this = initial_state;
   return false;
 }
 
